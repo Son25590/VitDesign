@@ -1,895 +1,956 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Thiết Kế</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 1.5rem 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-            animation: slideDown 0.5s ease-out;
-        }
-
-        @keyframes slideDown {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .nav-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .logo-container {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: glow 2s ease-in-out infinite;
-        }
-
-        @keyframes glow {
-            0%, 100% {
-                filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.5));
-            }
-            50% {
-                filter: drop-shadow(0 0 20px rgba(118, 75, 162, 0.8));
-            }
-        }
-
-        .logo-slogan {
-            font-size: 0.9rem;
-            color: #666;
-            font-weight: normal;
-            margin-top: 0.2rem;
-            animation: fadeIn 1s ease-in 0.3s both;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 1rem;
-            }
-
-            .nav-content {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .logo {
-                font-size: 1.5rem;
-            }
-
-            .logo-slogan {
-                font-size: 0.8rem;
-            }
-
-            .nav-links {
-                width: 100%;
-                justify-content: center;
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-
-            .admin-btn {
-                padding: 0.5rem 1.2rem;
-                font-size: 0.9rem;
-            }
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-            padding: 0.5rem 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #667eea;
-            transform: translateY(-2px);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .admin-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 0.6rem 1.5rem;
-            border-radius: 25px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .admin-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .admin-btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .admin-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 3rem auto;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                margin: 1.5rem auto;
-                padding: 0 1rem;
-            }
-        }
-
-        .section {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            backdrop-filter: blur(10px);
-            animation: fadeInUp 0.6s ease-out;
-            transition: transform 0.3s ease;
-        }
-
-        .section:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 50px rgba(0,0,0,0.25);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .section-title {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            color: #333;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 0.5rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 50%;
-            height: 3px;
-            background: #764ba2;
-            animation: expandWidth 1s ease-out;
-        }
-
-        @keyframes expandWidth {
-            from { width: 0; }
-            to { width: 50%; }
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-
-        @media (max-width: 768px) {
-            .gallery {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-                gap: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .gallery {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.8rem;
-            }
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-            aspect-ratio: 1;
-            animation: zoomIn 0.5s ease-out;
-        }
-
-        @keyframes zoomIn {
-            from { opacity: 0; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
-            z-index: 10;
-        }
-
-        .gallery-item::before {
-            content: '👁';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            font-size: 3rem;
-            z-index: 2;
-            transition: transform 0.3s ease;
-            filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
-        }
-
-        .gallery-item:hover::before {
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        .gallery-item::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .gallery-item:hover::after {
-            opacity: 1;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.95);
-            overflow-y: auto;
-        }
-
-        .modal-wrapper {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        .modal-content {
-            max-width: 90%;
-            max-height: 70vh;
-            object-fit: contain;
-            border-radius: 10px;
-            box-shadow: 0 0 50px rgba(102, 126, 234, 0.5);
-            margin-bottom: 2rem;
-        }
-
-        .close {
-            position: absolute;
-            top: 20px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            z-index: 1001;
-        }
-
-        .close:hover {
-            color: #667eea;
-            transform: rotate(90deg) scale(1.2);
-        }
-
-        .modal-contact {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            backdrop-filter: blur(10px);
-            max-width: 600px;
-            width: 100%;
-        }
-
-        .modal-contact h3 {
-            text-align: center;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 1.5rem;
-        }
-
-        .contact-buttons {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 1rem;
-        }
-
-        .contact-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 1rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            font-size: 0.95rem;
-        }
-
-        .contact-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-        }
-
-        .contact-btn.facebook { background: linear-gradient(135deg, #1877f2 0%, #0c5fcd 100%); color: white; }
-        .contact-btn.phone { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; }
-        .contact-btn.zalo { background: linear-gradient(135deg, #0068FF 0%, #0047B3 100%); color: white; }
-        .contact-btn.page { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
-
-        .admin-panel {
-            display: none;
-        }
-
-        .login-form {
-            max-width: 400px;
-            margin: 5rem auto;
-            background: white;
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-
-        .login-form h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-            color: #333;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #555;
-            font-weight: 500;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 0.8rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 1rem;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        .btn {
-            width: 100%;
-            padding: 1rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
-        }
-
-        .admin-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-
-        .admin-item {
-            position: relative;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-        }
-
-        .admin-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .admin-actions {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            background: rgba(0,0,0,0.7);
-            padding: 0.5rem;
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .delete-btn {
-            padding: 0.4rem 0.8rem;
-            background: #f44336;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 3rem;
-            color: #999;
-        }
-
-        .reset-btn {
-            background: #ff9800;
-            margin: 2rem auto;
-            display: block;
-            max-width: 400px;
-        }
-
-        footer {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 2rem;
-            margin-top: 3rem;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .footer-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1rem;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-            color: #555;
-        }
-
-        .contact-item a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .contact-item a:hover {
-            color: #764ba2;
-        }
-
-        .hidden {
-            display: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đặng Hoàng Sơn – Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD600;
+    --dark: #0d0d0d;
+    --card: #141414;
+    --card2: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #e8e8e8;
+    --muted: #888;
+    --accent: #FFD600;
+    --red: #ff3d3d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Comic Neue', cursive;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 16px; height: 16px;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-dot {
+    width: 5px; height: 5px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+  body:hover .cursor { background: rgba(255,214,0,0.1); }
+
+  /* COMIC CODE BACKGROUND */
+  .code-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0.04;
+    pointer-events: none;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--yellow);
+    line-height: 1.6;
+    padding: 20px;
+    white-space: pre;
+    word-break: break-all;
+  }
+
+  /* HALFTONE DOT OVERLAY */
+  .dots-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,214,0,0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    text-shadow: 3px 3px 0 #000, -1px -1px 0 #333;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'Bangers', cursive;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 2px;
+    background: var(--yellow);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 140px;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .hero-text { flex: 1; min-width: 300px; }
+
+  .speech-bubble-greeting {
+    display: inline-block;
+    background: var(--yellow);
+    color: #000;
+    font-family: 'Bangers', cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  .speech-bubble-greeting::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; left: 20px;
+    border: 6px solid transparent;
+    border-top-color: var(--yellow);
+  }
+
+  .hero-name {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(52px, 9vw, 90px);
+    line-height: 1;
+    letter-spacing: 4px;
+    color: #fff;
+    text-shadow: 5px 5px 0 var(--yellow), 8px 8px 0 #000;
+    animation: slideUp 0.7s 0.2s both;
+  }
+  .hero-name span { color: var(--yellow); }
+
+  .hero-role {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(20px, 3.5vw, 32px);
+    color: var(--muted);
+    margin: 16px 0 28px;
+    animation: slideUp 0.7s 0.35s both;
+  }
+  .hero-role span {
+    color: var(--yellow);
+    position: relative;
+    display: inline-block;
+  }
+  .hero-role span::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    animation: scaleIn 0.5s 1s both;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 36px;
+    border-left: 3px solid var(--yellow);
+    padding-left: 16px;
+    animation: slideUp 0.7s 0.5s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: slideUp 0.7s 0.65s both;
+  }
+  .btn {
+    font-family: 'Bangers', cursive;
+    font-size: 18px;
+    letter-spacing: 2px;
+    padding: 12px 30px;
+    border: none;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { transform: translate(-3px,-3px); }
+  .btn-primary {
+    background: var(--yellow);
+    color: #000;
+    box-shadow: 4px 4px 0 #000;
+  }
+  .btn-primary:hover { box-shadow: 7px 7px 0 #000; }
+  .btn-outline {
+    background: transparent;
+    color: var(--yellow);
+    border: 2px solid var(--yellow);
+    box-shadow: 4px 4px 0 var(--yellow);
+  }
+  .btn-outline:hover { box-shadow: 7px 7px 0 var(--yellow); }
+
+  /* HERO AVATAR */
+  .hero-avatar {
+    flex-shrink: 0;
+    position: relative;
+    animation: floatIn 0.8s 0.3s both;
+  }
+  .avatar-frame {
+    width: 280px; height: 280px;
+    background: var(--card2);
+    border: 3px solid var(--yellow);
+    transform: rotate(3deg);
+    box-shadow: 8px 8px 0 var(--yellow), 12px 12px 0 #000;
+    overflow: hidden;
+    position: relative;
+  }
+  .avatar-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    gap: 10px;
+    background: linear-gradient(135deg, #1a1a1a, #222);
+  }
+  .avatar-placeholder span {
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    color: var(--yellow);
+    letter-spacing: 2px;
+  }
+  .comic-badge {
+    position: absolute;
+    bottom: -15px; right: -15px;
+    width: 80px; height: 80px;
+    background: var(--red);
+    border: 3px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.2;
+    color: #fff;
+    transform: rotate(-15deg);
+    animation: spin 8s linear infinite;
+    z-index: 2;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(36px, 6vw, 60px);
+    letter-spacing: 3px;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .section-title::before {
+    content: attr(data-num);
+    font-size: 14px;
+    color: var(--yellow);
+    border: 2px solid var(--yellow);
+    padding: 3px 10px;
+    font-family: 'Bangers', cursive;
+    letter-spacing: 2px;
+  }
+  .section-title .title-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--yellow), transparent);
+    max-width: 200px;
+  }
+
+  /* ABOUT */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .info-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    padding: 28px;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .info-card:hover {
+    transform: translate(-4px,-4px);
+    border-color: var(--yellow);
+    box-shadow: 4px 4px 0 var(--yellow);
+  }
+  .info-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .info-row .icon { font-size: 18px; margin-top: 1px; }
+  .info-row span { color: var(--muted); }
+  .info-row strong { color: var(--text); }
+
+  /* SKILLS */
+  #ky-nang .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .skill-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--yellow);
+    box-shadow: 0 8px 0 var(--yellow);
+  }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon { font-size: 36px; margin-bottom: 10px; }
+  .skill-name {
+    font-family: 'Bangers', cursive;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+  .skill-bar-wrap {
+    margin-top: 10px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .skill-bar {
+    height: 100%;
+    background: var(--yellow);
+    border-radius: 3px;
+    transition: width 1s ease;
+    width: 0;
+  }
+
+  /* EXPERIENCE */
+  #kinh-nghiem .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--yellow), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    padding-left: 30px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -38px; top: 6px;
+    width: 16px; height: 16px;
+    background: var(--yellow);
+    border: 3px solid #000;
+    transform: rotate(45deg);
+  }
+  .timeline-period {
+    font-family: 'Bangers', cursive;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--yellow);
+    margin-bottom: 6px;
+  }
+  .timeline-title {
+    font-family: 'Bangers', cursive;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .timeline-sub {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .timeline-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #aaa;
+  }
+  .tag {
+    display: inline-block;
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 3px 12px;
+    background: rgba(255,214,0,0.1);
+    border: 1px solid rgba(255,214,0,0.3);
+    color: var(--yellow);
+    margin: 4px 4px 0 0;
+    border-radius: 2px;
+  }
+
+  /* PROJECTS */
+  #du-an .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translate(-5px,-5px);
+    border-color: var(--yellow);
+    box-shadow: 5px 5px 0 var(--yellow);
+  }
+  .project-thumb {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    border-bottom: 2px solid var(--border);
+    background: linear-gradient(135deg, #1a1a1a, #222);
+  }
+  .project-body { padding: 20px; }
+  .project-body h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .project-body p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  /* CONTACT */
+  #lien-he {
+    text-align: center;
+  }
+  .contact-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-box::before {
+    content: '★';
+    position: absolute;
+    font-size: 300px;
+    color: rgba(255,214,0,0.03);
+    right: -60px;
+    bottom: -100px;
+    font-family: 'Bangers', cursive;
+  }
+  .contact-box h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 52px;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    text-shadow: 4px 4px 0 var(--yellow);
+  }
+  .contact-box p {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .contact-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px;
+    border-top: 2px solid var(--border);
+    font-family: 'Bangers', cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+  footer span { color: var(--yellow); }
+
+  /* SCROLL INDICATOR */
+  .scroll-line {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--yellow);
+    z-index: 200;
+    transition: width 0.1s;
+  }
+
+  /* COMIC ONOMATOPOEIA */
+  .comic-word {
+    position: absolute;
+    font-family: 'Bangers', cursive;
+    font-size: 48px;
+    letter-spacing: 3px;
+    opacity: 0.06;
+    transform: rotate(-10deg);
+    pointer-events: none;
+    z-index: 0;
+    color: var(--yellow);
+  }
+
+  /* ANIMATIONS */
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes floatIn {
+    from { transform: translateX(50px) rotate(3deg); opacity: 0; }
+    to { transform: translateX(0) rotate(3deg); opacity: 1; }
+  }
+  @keyframes scaleIn {
+    to { transform: scaleX(1); }
+  }
+  @keyframes spin {
+    to { transform: rotate(345deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+  .avatar-frame { animation: float 4s ease-in-out infinite; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    #about .about-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 50px; }
+  }
+</style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="nav-content">
-            <div class="logo-container">
-                <div class="logo">VitDesign</div>
-                <div class="logo-slogan">Sáng tạo không giới hạn - Thiết kế truyền cảm hứng</div>
-            </div>
-            <div class="nav-links">
-                <a href="#" onclick="showCategory('all'); return false;">Tổng Quan</a>
-                <a href="#" onclick="showCategory('logo'); return false;">Logo</a>
-                <a href="#" onclick="showCategory('banner'); return false;">Banner</a>
-                <a href="#" onclick="showCategory('poster'); return false;">Poster</a>
-                <button class="admin-btn" onclick="showLoginForm()">Admin</button>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Public View -->
-    <div id="publicView" class="container">
-        <div class="section" id="allSection">
-            <h2 class="section-title">Tổng Quan</h2>
-            <div id="overviewGallery" class="gallery"></div>
-        </div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="scroll-line" id="scrollLine"></div>
+<div class="dots-overlay"></div>
 
-        <div class="section hidden" id="logoSection">
-            <h2 class="section-title">Logo</h2>
-            <div id="logoGallery" class="gallery"></div>
-        </div>
+<!-- Code Background -->
+<div class="code-bg" id="codeBg"></div>
 
-        <div class="section hidden" id="bannerSection">
-            <h2 class="section-title">Banner</h2>
-            <div id="bannerGallery" class="gallery"></div>
-        </div>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">- Đặng Hoàng Sơn - </div>
+  <ul class="nav-links">
+    <li><a href="#gioi-thieu">Về Tôi</a></li>
+    <li><a href="#ky-nang">Kỹ Năng</a></li>
+    <li><a href="#kinh-nghiem">Kinh Nghiệm</a></li>
+    <li><a href="#du-an">Dự Án</a></li>
+    <li><a href="#lien-he">Liên Hệ</a></li>
+  </ul>
+</nav>
 
-        <div class="section hidden" id="posterSection">
-            <h2 class="section-title">Poster</h2>
-            <div id="posterGallery" class="gallery"></div>
-        </div>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="speech-bubble-greeting">👋 XIN CHÀO!</div>
+    <h1 class="hero-name">ĐẶNG<br><span>HOÀNG</span><br>SƠN</h1>
+    <p class="hero-role">— <span>Designer</span> &amp; Lập Trình Viên</p>
+    <p class="hero-desc">Sinh viên Đại Học Quy Nhơn, chuyên ngành Hệ Thống Thông Tin. Đam mê thiết kế sáng tạo — từ logo, banner đến giao diện website.</p>
+    <div class="hero-btns">
+      <a href="#du-an" class="btn btn-primary">XEM DỰ ÁN ▶</a>
+      <a href="#lien-he" class="btn btn-outline">LIÊN HỆ NGAY</a>
     </div>
-
-    <!-- Login Form -->
-    <div id="loginForm" style="display: none;">
-        <div class="login-form">
-            <h2>Đăng Nhập Admin</h2>
-            <div class="form-group">
-                <label>Mật khẩu</label>
-                <input type="password" id="password" placeholder="Nhập mật khẩu">
-            </div>
-            <button class="btn" onclick="login()">Đăng Nhập</button>
-            <p id="loginError" style="color: red; text-align: center; margin-top: 1rem;"></p>
-        </div>
+  </div>
+  <div class="hero-avatar">
+    <div class="avatar-frame">
+      <div class="avatar-placeholder">
+        🎨
+        <span>DESIGNER</span>
+      </div>
     </div>
+    <div class="comic-badge">SÁNG<br>TẠO!</div>
+  </div>
+</section>
 
-    <!-- Admin Panel -->
-    <div id="adminPanel" class="admin-panel container">
-        <div class="section">
-            <h2 class="section-title">Quản Lý Logo</h2>
-            <div id="adminLogoGallery" class="admin-gallery"></div>
-        </div>
-
-        <div class="section">
-            <h2 class="section-title">Quản Lý Banner</h2>
-            <div id="adminBannerGallery" class="admin-gallery"></div>
-        </div>
-
-        <div class="section">
-            <h2 class="section-title">Quản Lý Poster</h2>
-            <div id="adminPosterGallery" class="admin-gallery"></div>
-        </div>
-
-        <button class="btn reset-btn" onclick="resetAllData()">🔄 Reset về 11 ảnh mặc định</button>
-        <button class="btn" style="max-width: 300px; margin: 2rem auto; display: block;" onclick="logout()">Đăng Xuất</button>
+<!-- ABOUT -->
+<section id="gioi-thieu">
+  <div class="comic-word" style="top:10px; right:20px;">WOW!</div>
+  <h2 class="section-title" data-num="01">GIỚI THIỆU <div class="title-line"></div></h2>
+  <div class="about-grid">
+    <div class="info-card">
+      <h3>📋 Thông Tin Cá Nhân</h3>
+      <div class="info-row"><span class="icon">🎂</span><div><span>Ngày sinh: </span><strong>28/02/2003</strong></div></div>
+      <div class="info-row"><span class="icon">📍</span><div><span>Địa chỉ: </span><strong>Quy Nhơn, Bình Định</strong></div></div>
+      <div class="info-row"><span class="icon">📞</span><div><span>Điện thoại: </span><strong>0966 957 102</strong></div></div>
+      <div class="info-row"><span class="icon">✉️</span><div><span>Email: </span><strong>hoangson25590@gmail.com</strong></div></div>
     </div>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal" onclick="closeModal()">
-        <span class="close">&times;</span>
-        <div class="modal-wrapper" onclick="event.stopPropagation()">
-            <img class="modal-content" id="modalImage">
-            <div class="modal-contact">
-                <h3>📞 Liên hệ đặt thiết kế</h3>
-                <div class="contact-buttons">
-                    <a href="https://www.facebook.com/ngoc.nhi.80187" target="_blank" class="contact-btn facebook">📘 Facebook</a>
-                    <a href="https://www.facebook.com/profile.php?id=61578026505309" target="_blank" class="contact-btn page">📄 Page</a>
-                    <a href="tel:0966957102" class="contact-btn phone">📞 Gọi ngay</a>
-                    <a href="https://zalo.me/0966957102" target="_blank" class="contact-btn zalo">💬 Zalo</a>
-                </div>
-            </div>
-        </div>
+    <div class="info-card">
+      <h3>🎓 Học Vấn</h3>
+      <div class="info-row"><span class="icon">🏫</span><div><strong>Đại Học Quy Nhơn</strong><br><span>2021 – 2025</span></div></div>
+      <div class="info-row"><span class="icon">💻</span><div><span>Chuyên ngành: </span><strong>Công Nghệ Thông Tin</strong></div></div>
+      <div class="info-row"><span class="icon">📊</span><div><span>Hướng: </span><strong>Hệ Thống Thông Tin</strong></div></div>
+      <div class="info-row"><span class="icon">🌐</span><div><span>Tiếng Anh: </span><strong>B1</strong></div></div>
     </div>
+    <div class="info-card" style="grid-column: 1 / -1;">
+      <h3>🌟 Về Tôi</h3>
+      <p style="font-size:16px; line-height:1.8; color:#bbb;">
+        Tôi là một Designer sáng tạo và sinh viên Đại Học Quy Nhơn. Thành thạo các công cụ thiết kế chuyên nghiệp và luôn hướng tới những ý tưởng độc đáo nhằm nâng cao giá trị thương hiệu và trải nghiệm thị giác. Tôi có kinh nghiệm thực tế tại tiệm in và tạo ra nhiều sản phẩm theo yêu cầu khách hàng.
+      </p>
+    </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-title">VitDesign</div>
-            <p style="color: #666; margin: 0.5rem 0;">Liên hệ với chúng tôi</p>
-            <div class="contact-info">
-                <div class="contact-item">📞 <a href="tel:0966957102">0966 957 102</a></div>
-                <div class="contact-item">📘 <a href="https://facebook.com/vitdessign" target="_blank">Facebook: vitdessign</a></div>
-                <div class="contact-item">📄 <a href="https://facebook.com/vitdessign" target="_blank">Page: vitdessign</a></div>
-            </div>
-            <p style="color: #999; margin-top: 1.5rem; font-size: 0.9rem;">© 2024 VitDesign. All rights reserved.</p>
-        </div>
-    </footer>
+<!-- SKILLS -->
+<section id="ky-nang">
+  <div class="comic-word" style="top: 0; left: -20px;">POW!</div>
+  <h2 class="section-title" data-num="02">KỸ NĂNG <div class="title-line"></div></h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Thiết Kế Web</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Adobe Illustrator</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🖌️</div>
+      <div class="skill-name">CorelDRAW</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✏️</div>
+      <div class="skill-name">Canva</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎬</div>
+      <div class="skill-name">CapCut</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="75"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Power BI</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="65"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <div class="skill-name">Microsoft Office</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Làm Việc Nhóm</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div>
+    </div>
+  </div>
+</section>
 
-    <script>
-        // 11 ảnh cố định nằm trực tiếp ở root repo
-        const defaultDesigns = {
-            logo: [
-                { id: 1, src: '1.jpg', category: 'logo' },
-                { id: 8, src: '8.jpg', category: 'logo' }
-            ],
-            banner: [
-                { id: 2, src: '2.jpg', category: 'banner' },
-                { id: 3, src: '3.jpg', category: 'banner' },
-                { id: 4, src: '4.jpg', category: 'banner' },
-                { id: 7, src: '7.jpg', category: 'banner' },
-                { id: 11, src: '11.jpg', category: 'banner' }
-            ],
-            poster: [
-                { id: 5, src: '5.jpg', category: 'poster' },
-                { id: 6, src: '6.jpg', category: 'poster' },
-                { id: 9, src: '9.jpg', category: 'poster' },
-                { id: 10, src: '10.jpg', category: 'poster' }
-            ]
-        };
+<!-- EXPERIENCE -->
+<section id="kinh-nghiem">
+  <h2 class="section-title" data-num="03">KINH NGHIỆM <div class="title-line"></div></h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2021 – 2025</div>
+      <div class="timeline-title">Đại Học Quy Nhơn</div>
+      <div class="timeline-sub">Sinh viên CNTT – Hệ Thống Thông Tin</div>
+      <p class="timeline-desc">Thiết kế giao diện của nhiều website trong các dự án học tập. Học và áp dụng các công cụ thiết kế và phân tích dữ liệu trong môi trường học thuật.</p>
+      <div style="margin-top:10px;">
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">UI Design</span>
+        <span class="tag">Power BI</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Kinh nghiệm thực tế</div>
+      <div class="timeline-title">Tiệm In Ấn</div>
+      <div class="timeline-sub">Designer – Sản xuất ấn phẩm theo yêu cầu</div>
+      <p class="timeline-desc">Đã có kinh nghiệm làm việc tại tiệm in, tạo ra nhiều sản phẩm đa dạng theo yêu cầu của khách hàng bao gồm: Website, Logo, Banner, Poster, Card visit và nhiều ấn phẩm khác.</p>
+      <div style="margin-top:10px;">
+        <span class="tag">Logo Design</span>
+        <span class="tag">Banner</span>
+        <span class="tag">Poster</span>
+        <span class="tag">Card Visit</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-        let designs = { ...defaultDesigns };
-        let isAdmin = false;
-        let currentCategory = 'all';
+<!-- PROJECTS -->
+<section id="du-an">
+  <div class="comic-word" style="top: 0; right: 0;">BOOM!</div>
+  <h2 class="section-title" data-num="04">DỰ ÁN <div class="title-line"></div></h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-thumb">🌐</div>
+      <div class="project-body">
+        <h3>Thiết Kế Website</h3>
+        <p>Thiết kế giao diện website responsive cho nhiều dự án học tập và thực tế.</p>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">UI/UX</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb">🏷️</div>
+      <div class="project-body">
+        <h3>Logo &amp; Thương Hiệu</h3>
+        <p>Thiết kế logo và bộ nhận diện thương hiệu cho khách hàng theo yêu cầu.</p>
+        <span class="tag">Illustrator</span>
+        <span class="tag">CorelDRAW</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb">🖼️</div>
+      <div class="project-body">
+        <h3>Banner &amp; Poster</h3>
+        <p>Sản xuất banner quảng cáo và poster sự kiện chất lượng cao cho các đơn vị.</p>
+        <span class="tag">Canva</span>
+        <span class="tag">Photoshop</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb">📇</div>
+      <div class="project-body">
+        <h3>Card Visit</h3>
+        <p>Thiết kế danh thiếp chuyên nghiệp và sáng tạo cho cá nhân và doanh nghiệp.</p>
+        <span class="tag">Print Design</span>
+        <span class="tag">Corel</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb">📊</div>
+      <div class="project-body">
+        <h3>Dashboard Power BI</h3>
+        <p>Xây dựng dashboard phân tích dữ liệu trực quan cho các báo cáo.</p>
+        <span class="tag">Power BI</span>
+        <span class="tag">Excel</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb">🎬</div>
+      <div class="project-body">
+        <h3>Biên Tập Video</h3>
+        <p>Chỉnh sửa và biên tập video cho các nội dung mạng xã hội.</p>
+        <span class="tag">CapCut</span>
+        <span class="tag">Video Editing</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-        function init() {
-            const saved = localStorage.getItem('portfolioDesigns');
-            if (saved) {
-                try {
-                    designs = JSON.parse(saved);
-                } catch (e) {
-                    resetToDefault();
-                }
-            }
-            renderAllGalleries();
-            showCategory('all');
-        }
+<!-- CONTACT -->
+<section id="lien-he">
+  <div class="contact-box">
+    <h2>HÃY KẾT NỐI!</h2>
+    <p>Bạn có dự án cần một Designer sáng tạo? Tôi luôn sẵn sàng lắng nghe và cộng tác!</p>
+    <div class="contact-links">
+      <a href="mailto:hoangson25590@gmail.com" class="contact-item">
+        ✉️ hoangson25590@gmail.com
+      </a>
+      <a href="tel:0966957102" class="contact-item">
+        📞 0966 957 102
+      </a>
+      <div class="contact-item">
+        📍 Quy Nhơn, Bình Định
+      </div>
+    </div>
+    <a href="mailto:hoangson25590@gmail.com" class="btn btn-primary" style="font-size:22px; padding:16px 40px;">
+      GỬI EMAIL NGAY! 🚀
+    </a>
+  </div>
+</section>
 
-        function resetToDefault() {
-            designs = JSON.parse(JSON.stringify(defaultDesigns));
-            saveData();
-            renderAllGalleries();
-            alert("Đã reset về 11 ảnh mặc định!");
-        }
+<footer>
+  <p>Được tạo bởi <span>ĐẶNG HOÀNG SƠN</span> · Designer &amp; Developer · Quy Nhơn © 2025</p>
+</footer>
 
-        function resetAllData() {
-            if (confirm("Bạn có chắc muốn reset về 11 ảnh mặc định?")) {
-                localStorage.removeItem('portfolioDesigns');
-                resetToDefault();
-            }
-        }
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0, cx = 0, cy = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+function animCursor() {
+  cx += (mx - cx) * 0.15;
+  cy += (my - cy) * 0.15;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
 
-        function saveData() {
-            localStorage.setItem('portfolioDesigns', JSON.stringify(designs));
-        }
+// SCROLL LINE
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('scrollLine').style.width = pct + '%';
+});
 
-        function showLoginForm() {
-            document.getElementById('publicView').style.display = 'none';
-            document.getElementById('loginForm').style.display = 'block';
-            document.getElementById('adminPanel').style.display = 'none';
-        }
+// CODE BACKGROUND
+const codeSnippets = [
+  `.thiết-kế { color: #FFD600; font-family: "Comic Neue"; }`,
+  `function createLogo(brand) { return design.make(brand); }`,
+  `// Đặng Hoàng Sơn - Designer`,
+  `const skills = ["Illustrator","Canva","CorelDRAW","Web"];`,
+  `<div class="banner">Thiết kế đẹp nhất 🎨</div>`,
+  `for(let idea of creativity) { build(idea); }`,
+  `export default function Portfolio() { return <Design />; }`,
+  `.hero { background: var(--yellow); font: "Bangers"; }`,
+  `import { design, create } from "@hoangson/toolkit"`,
+  `// Version 2025 - Quy Nhơn, Bình Định`,
+];
+let bgText = '';
+for(let i = 0; i < 80; i++) {
+  bgText += codeSnippets[i % codeSnippets.length] + '\n';
+}
+document.getElementById('codeBg').textContent = bgText;
 
-        function login() {
-            const password = document.getElementById('password').value;
-            if (password === '2802') {
-                isAdmin = true;
-                document.getElementById('publicView').style.display = 'none';
-                document.getElementById('loginForm').style.display = 'none';
-                document.getElementById('adminPanel').style.display = 'block';
-                renderAdminGalleries();
-            } else {
-                document.getElementById('loginError').textContent = 'Mật khẩu không đúng!';
-            }
-        }
+// SCROLL ANIMATIONS - Skill bars
+const skillBars = document.querySelectorAll('.skill-bar');
+const timelineItems = document.querySelectorAll('.timeline-item');
 
-        function logout() {
-            isAdmin = false;
-            document.getElementById('publicView').style.display = 'block';
-            document.getElementById('loginForm').style.display = 'none';
-            document.getElementById('adminPanel').style.display = 'none';
-            showCategory('all');
-        }
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      const bar = e.target.querySelector('.skill-bar');
+      if(bar) bar.style.width = bar.dataset.w + '%';
+      if(e.target.classList.contains('timeline-item')) {
+        e.target.classList.add('visible');
+      }
+    }
+  });
+}, { threshold: 0.3 });
 
-        function showCategory(category) {
-            currentCategory = category;
-            document.getElementById('publicView').style.display = 'block';
-            document.getElementById('loginForm').style.display = 'none';
-            document.getElementById('adminPanel').style.display = 'none';
-
-            document.querySelectorAll('.section').forEach(sec => sec.classList.add('hidden'));
-            
-            if (category === 'all') {
-                document.getElementById('allSection').classList.remove('hidden');
-                const allImages = [...designs.logo, ...designs.banner, ...designs.poster];
-                renderGallery('overviewGallery', allImages);
-            } else {
-                document.getElementById(category + 'Section').classList.remove('hidden');
-                renderGallery(category + 'Gallery', designs[category]);
-            }
-        }
-
-        function renderAllGalleries() {
-            const allImages = [...designs.logo, ...designs.banner, ...designs.poster];
-            renderGallery('overviewGallery', allImages);
-            renderGallery('logoGallery', designs.logo);
-            renderGallery('bannerGallery', designs.banner);
-            renderGallery('posterGallery', designs.poster);
-        }
-
-        function renderGallery(elementId, images) {
-            const gallery = document.getElementById(elementId);
-            if (images.length === 0) {
-                gallery.innerHTML = '<div class="empty-state">Chưa có thiết kế nào</div>';
-                return;
-            }
-            gallery.innerHTML = images.map(img => `
-                <div class="gallery-item" onclick="openModal('${img.src}')">
-                    <img src="${img.src}" alt="Design">
-                </div>
-            `).join('');
-        }
-
-        function renderAdminGalleries() {
-            ['logo', 'banner', 'poster'].forEach(cat => {
-                const gallery = document.getElementById('admin' + cat.charAt(0).toUpperCase() + cat.slice(1) + 'Gallery');
-                if (designs[cat].length === 0) {
-                    gallery.innerHTML = '<div class="empty-state">Chưa có thiết kế nào</div>';
-                    return;
-                }
-                gallery.innerHTML = designs[cat].map(img => `
-                    <div class="admin-item">
-                        <img src="${img.src}" alt="Design">
-                        <div class="admin-actions">
-                            <button class="delete-btn" onclick="deleteImage('${cat}', ${img.id})">Xóa</button>
-                        </div>
-                    </div>
-                `).join('');
-            });
-        }
-
-        function deleteImage(category, id) {
-            if (confirm('Xóa ảnh này vĩnh viễn?')) {
-                designs[category] = designs[category].filter(img => img.id !== id);
-                saveData();
-                renderAllGalleries();
-                if (isAdmin) renderAdminGalleries();
-            }
-        }
-
-        function openModal(src) {
-            document.getElementById('imageModal').style.display = 'block';
-            document.getElementById('modalImage').src = src;
-        }
-
-        function closeModal() {
-            document.getElementById('imageModal').style.display = 'none';
-        }
-
-        init();
-    </script>
+document.querySelectorAll('.skill-card').forEach(c => observer.observe(c));
+timelineItems.forEach(i => observer.observe(i));
+</script>
 </body>
 </html>
