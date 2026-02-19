@@ -2,660 +2,293 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Đặng Hoàng Sơn – Designer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --yellow: #FFD600;
-    --dark: #0d0d0d;
-    --card: #141414;
-    --card2: #1a1a1a;
-    --border: #2a2a2a;
-    --text: #e8e8e8;
-    --muted: #888;
-    --accent: #FFD600;
-    --red: #ff3d3d;
-  }
+:root{--y:#FFD600;--dk:#0d0d0d;--c1:#141414;--c2:#1a1a1a;--br:#2a2a2a;--tx:#e8e8e8;--mt:#888;--rd:#ff3d3d;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{background:var(--dk);color:var(--tx);font-family:'Nunito',sans-serif;overflow-x:hidden;cursor:none;min-height:100vh;}
+.cursor{width:16px;height:16px;border:2px solid var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cursor-dot{width:5px;height:5px;background:var(--y);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.code-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;opacity:0.035;pointer-events:none;font-family:'Courier New',monospace;font-size:13px;color:var(--y);line-height:1.6;padding:20px;white-space:pre;}
+.dots-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,214,0,0.06) 1px,transparent 1px);background-size:28px 28px;}
+.scroll-line{position:fixed;top:0;left:0;height:3px;background:var(--y);z-index:200;}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 50px;background:rgba(13,13,13,0.96);backdrop-filter:blur(12px);border-bottom:2px solid var(--br);}
+.nav-logo{font-family:'Bangers',cursive;font-size:26px;letter-spacing:3px;color:var(--y);text-shadow:3px 3px 0 #000;}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center;}
+.nav-links a{font-family:'Bangers',cursive;font-size:16px;letter-spacing:2px;color:var(--mt);text-decoration:none;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--y);transition:width 0.3s;}
+.nav-links a:hover{color:var(--y);}
+.nav-links a:hover::after{width:100%;}
+.nav-cv-btn{font-family:'Bangers',cursive;font-size:15px;letter-spacing:2px;padding:7px 18px;background:var(--y);color:#000;border:none;cursor:none;box-shadow:3px 3px 0 #000;transition:transform .15s,box-shadow .15s;}
+.nav-cv-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #000;}
 
-  html { scroll-behavior: smooth; }
+section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:100px 40px;}
 
-  body {
-    background: var(--dark);
-    color: var(--text);
-    font-family: 'Comic Neue', cursive;
-    overflow-x: hidden;
-    cursor: none;
-  }
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;gap:60px;flex-wrap:wrap;justify-content:center;}
+.hero-text{flex:1;min-width:300px;}
+.greeting-tag{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:#000;font-family:'Bangers',cursive;font-size:15px;letter-spacing:3px;padding:7px 18px;margin-bottom:20px;position:relative;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both;clip-path:polygon(0 0,95% 0,100% 50%,95% 100%,0 100%);}
+.hero-name{font-family:'Bangers',cursive;font-size:clamp(50px,9vw,88px);line-height:1;letter-spacing:4px;color:#fff;text-shadow:4px 4px 0 var(--y),7px 7px 0 #000;animation:slideUp .7s .2s both;}
+.hero-name span{color:var(--y);}
+.hero-role{font-family:'Permanent Marker',cursive;font-size:clamp(16px,2.8vw,26px);color:var(--mt);margin:14px 0 22px;animation:slideUp .7s .35s both;}
+.hero-role em{color:var(--y);font-style:normal;}
+.hero-desc{font-size:15px;line-height:1.9;color:#aaa;max-width:480px;margin-bottom:30px;border-left:3px solid var(--y);padding-left:16px;animation:slideUp .7s .5s both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:slideUp .7s .65s both;}
 
-  /* CUSTOM CURSOR */
-  .cursor {
-    width: 16px; height: 16px;
-    border: 2px solid var(--yellow);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.15s ease, background 0.15s ease;
-    transform: translate(-50%, -50%);
-  }
-  .cursor-dot {
-    width: 5px; height: 5px;
-    background: var(--yellow);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-  }
-  body:hover .cursor { background: rgba(255,214,0,0.1); }
+.btn{font-family:'Bangers',cursive;font-size:17px;letter-spacing:2px;padding:11px 26px;border:none;cursor:none;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s;}
+.btn:hover{transform:translate(-3px,-3px);}
+.btn-primary{background:var(--y);color:#000;box-shadow:4px 4px 0 #000;}
+.btn-primary:hover{box-shadow:7px 7px 0 #000;}
+.btn-outline{background:transparent;color:var(--y);border:2px solid var(--y);box-shadow:4px 4px 0 var(--y);}
+.btn-outline:hover{box-shadow:7px 7px 0 var(--y);}
 
-  /* COMIC CODE BACKGROUND */
-  .code-bg {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-    overflow: hidden;
-    opacity: 0.04;
-    pointer-events: none;
-    font-family: 'Courier New', monospace;
-    font-size: 13px;
-    color: var(--yellow);
-    line-height: 1.6;
-    padding: 20px;
-    white-space: pre;
-    word-break: break-all;
-  }
+/* AVATAR */
+.hero-avatar{flex-shrink:0;position:relative;animation:floatIn .8s .3s both;}
+/* Avatar — tỉ lệ gốc 316×443 ≈ 0.7133 */
+.avatar-wrap{position:relative;width:min(280px, 70vw);flex-shrink:0;}
+.avatar-frame{
+  width:100%;
+  aspect-ratio:316/443;
+  border:3px solid var(--y);
+  transform:rotate(3deg);
+  box-shadow:8px 8px 0 var(--y),13px 13px 0 #000;
+  overflow:hidden;
+  position:relative;
+  background:var(--c2);
+  animation:float 4s ease-in-out infinite;
+}
+.avatar-frame img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+  display:block;
+  background:var(--c2);
+}
+.comic-badge{position:absolute;bottom:-14px;right:-14px;width:74px;height:74px;background:var(--rd);border:3px solid #000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bangers',cursive;font-size:11px;letter-spacing:1px;text-align:center;line-height:1.3;color:#fff;transform:rotate(-15deg);animation:spinBadge 8s linear infinite;z-index:2;}
 
-  /* HALFTONE DOT OVERLAY */
-  .dots-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: radial-gradient(circle, rgba(255,214,0,0.08) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
+/* SECTION TITLES */
+.sec-title{font-family:'Bangers',cursive;font-size:clamp(32px,5vw,54px);letter-spacing:3px;margin-bottom:44px;display:flex;align-items:center;gap:16px;color:#fff;}
+.sec-title::before{content:attr(data-num);font-size:12px;color:var(--y);border:2px solid var(--y);padding:3px 9px;font-family:'Bangers',cursive;letter-spacing:2px;flex-shrink:0;}
+.title-line{flex:1;height:2px;background:linear-gradient(to right,var(--y),transparent);max-width:180px;}
 
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 60px;
-    background: rgba(13,13,13,0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 2px solid var(--border);
-  }
-  .nav-logo {
-    font-family: 'Bangers', cursive;
-    font-size: 28px;
-    letter-spacing: 3px;
-    color: var(--yellow);
-    text-shadow: 3px 3px 0 #000, -1px -1px 0 #333;
-  }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    font-family: 'Bangers', cursive;
-    font-size: 18px;
-    letter-spacing: 2px;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-    position: relative;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -3px; left: 0;
-    width: 0; height: 2px;
-    background: var(--yellow);
-    transition: width 0.3s;
-  }
-  .nav-links a:hover { color: var(--yellow); }
-  .nav-links a:hover::after { width: 100%; }
+/* ABOUT */
+#gioi-thieu .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.ic{background:var(--c1);border:2px solid var(--br);padding:22px;transition:transform .2s,border-color .2s,box-shadow .2s;}
+.ic:hover{transform:translate(-4px,-4px);border-color:var(--y);box-shadow:4px 4px 0 var(--y);}
+.ic h3{font-family:'Bangers',cursive;font-size:18px;letter-spacing:2px;color:var(--y);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--br);}
+.ir{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px;font-size:14px;line-height:1.6;}
+.ir .ico{font-size:15px;margin-top:1px;flex-shrink:0;}
+.ir span{color:var(--mt);}
+.ir strong{color:var(--tx);}
 
-  /* SECTIONS */
-  section {
-    position: relative;
-    z-index: 1;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 100px 40px;
-  }
+/* SKILLS */
+#ky-nang .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;}
+.sk{background:var(--c1);border:2px solid var(--br);padding:16px;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden;}
+.sk::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--y);transform:scaleX(0);transition:transform .3s;}
+.sk:hover{transform:translateY(-5px);border-color:var(--y);box-shadow:0 5px 0 var(--y);}
+.sk:hover::before{transform:scaleX(1);}
+.sk-icon{font-size:30px;margin-bottom:7px;}
+.sk-name{font-family:'Bangers',cursive;font-size:15px;letter-spacing:1px;color:var(--tx);}
+.sk-bar-w{margin-top:8px;height:5px;background:var(--br);border-radius:3px;overflow:hidden;}
+.sk-bar{height:100%;background:var(--y);border-radius:3px;transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0;}
 
-  /* HERO */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding-top: 140px;
-    gap: 60px;
-    flex-wrap: wrap;
-  }
-  .hero-text { flex: 1; min-width: 300px; }
+/* EXPERIENCE */
+#kinh-nghiem .timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--y),transparent);}
+.titem{position:relative;margin-bottom:40px;padding-left:28px;opacity:0;transform:translateX(-18px);transition:opacity .6s,transform .6s;}
+.titem.visible{opacity:1;transform:translateX(0);}
+.tdot{position:absolute;left:-37px;top:5px;width:14px;height:14px;background:var(--y);border:3px solid #000;transform:rotate(45deg);}
+.tperiod{font-family:'Bangers',cursive;font-size:13px;letter-spacing:2px;color:var(--y);margin-bottom:4px;}
+.ttitle{font-family:'Bangers',cursive;font-size:22px;letter-spacing:2px;color:#fff;margin-bottom:2px;}
+.tsub{font-size:13px;color:var(--mt);font-style:italic;margin-bottom:7px;}
+.tdesc{font-size:14px;line-height:1.8;color:#aaa;}
+.tag{display:inline-block;font-family:'Bangers',cursive;font-size:11px;letter-spacing:1px;padding:2px 9px;background:rgba(255,214,0,.1);border:1px solid rgba(255,214,0,.3);color:var(--y);margin:3px 3px 0 0;border-radius:2px;}
 
-  .speech-bubble-greeting {
-    display: inline-block;
-    background: var(--yellow);
-    color: #000;
-    font-family: 'Bangers', cursive;
-    font-size: 16px;
-    letter-spacing: 2px;
-    padding: 8px 18px;
-    border-radius: 20px;
-    margin-bottom: 20px;
-    position: relative;
-    animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
-  }
-  .speech-bubble-greeting::after {
-    content: '';
-    position: absolute;
-    bottom: -12px; left: 20px;
-    border: 6px solid transparent;
-    border-top-color: var(--yellow);
-  }
+/* ===== PROJECTS - BIG REDESIGN ===== */
+#du-an .proj-categories{display:flex;flex-direction:column;gap:0;}
 
-  .hero-name {
-    font-family: 'Bangers', cursive;
-    font-size: clamp(52px, 9vw, 90px);
-    line-height: 1;
-    letter-spacing: 4px;
-    color: #fff;
-    text-shadow: 5px 5px 0 var(--yellow), 8px 8px 0 #000;
-    animation: slideUp 0.7s 0.2s both;
-  }
-  .hero-name span { color: var(--yellow); }
+.cat-row{border:2px solid var(--br);margin-bottom:10px;overflow:hidden;transition:border-color .3s;}
+.cat-row.open{border-color:var(--y);}
 
-  .hero-role {
-    font-family: 'Permanent Marker', cursive;
-    font-size: clamp(20px, 3.5vw, 32px);
-    color: var(--muted);
-    margin: 16px 0 28px;
-    animation: slideUp 0.7s 0.35s both;
-  }
-  .hero-role span {
-    color: var(--yellow);
-    position: relative;
-    display: inline-block;
-  }
-  .hero-role span::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--yellow);
-    transform: scaleX(0);
-    animation: scaleIn 0.5s 1s both;
-  }
+.cat-header{
+  width:100%;display:flex;align-items:center;gap:0;
+  background:var(--c1);padding:0;cursor:none;
+  transition:background .2s;
+  text-align:left;
+  border:none;
+}
+.cat-header:hover{background:#1e1e00;}
+.cat-row.open .cat-header{background:#1c1900;}
 
-  .hero-desc {
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--muted);
-    max-width: 480px;
-    margin-bottom: 36px;
-    border-left: 3px solid var(--yellow);
-    padding-left: 16px;
-    animation: slideUp 0.7s 0.5s both;
-  }
+.cat-num{
+  font-family:'Bangers',cursive;font-size:28px;letter-spacing:2px;
+  color:rgba(255,214,0,0.15);width:60px;text-align:center;flex-shrink:0;
+  padding:20px 0;
+  transition:color .2s;
+}
+.cat-row.open .cat-num,.cat-header:hover .cat-num{color:rgba(255,214,0,0.4);}
 
-  .hero-btns {
-    display: flex; gap: 16px; flex-wrap: wrap;
-    animation: slideUp 0.7s 0.65s both;
-  }
-  .btn {
-    font-family: 'Bangers', cursive;
-    font-size: 18px;
-    letter-spacing: 2px;
-    padding: 12px 30px;
-    border: none;
-    cursor: none;
-    text-decoration: none;
-    display: inline-block;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .btn:hover { transform: translate(-3px,-3px); }
-  .btn-primary {
-    background: var(--yellow);
-    color: #000;
-    box-shadow: 4px 4px 0 #000;
-  }
-  .btn-primary:hover { box-shadow: 7px 7px 0 #000; }
-  .btn-outline {
-    background: transparent;
-    color: var(--yellow);
-    border: 2px solid var(--yellow);
-    box-shadow: 4px 4px 0 var(--yellow);
-  }
-  .btn-outline:hover { box-shadow: 7px 7px 0 var(--yellow); }
+.cat-icon-big{font-size:36px;width:70px;text-align:center;flex-shrink:0;padding:16px 0;}
 
-  /* HERO AVATAR */
-  .hero-avatar {
-    flex-shrink: 0;
-    position: relative;
-    animation: floatIn 0.8s 0.3s both;
-  }
-  .avatar-frame {
-    width: 280px; height: 280px;
-    background: var(--card2);
-    border: 3px solid var(--yellow);
-    transform: rotate(3deg);
-    box-shadow: 8px 8px 0 var(--yellow), 12px 12px 0 #000;
-    overflow: hidden;
-    position: relative;
-  }
-  .avatar-placeholder {
-    width: 100%; height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 80px;
-    gap: 10px;
-    background: linear-gradient(135deg, #1a1a1a, #222);
-  }
-  .avatar-placeholder span {
-    font-family: 'Bangers', cursive;
-    font-size: 22px;
-    color: var(--yellow);
-    letter-spacing: 2px;
-  }
-  .comic-badge {
-    position: absolute;
-    bottom: -15px; right: -15px;
-    width: 80px; height: 80px;
-    background: var(--red);
-    border: 3px solid #000;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bangers', cursive;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-align: center;
-    line-height: 1.2;
-    color: #fff;
-    transform: rotate(-15deg);
-    animation: spin 8s linear infinite;
-    z-index: 2;
-  }
+.cat-info{flex:1;padding:18px 0;}
+.cat-label{font-family:'Bangers',cursive;font-size:22px;letter-spacing:3px;color:#fff;margin-bottom:3px;}
+.cat-desc{font-size:13px;color:var(--mt);}
 
-  /* SECTION TITLE */
-  .section-title {
-    font-family: 'Bangers', cursive;
-    font-size: clamp(36px, 6vw, 60px);
-    letter-spacing: 3px;
-    margin-bottom: 50px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-  .section-title::before {
-    content: attr(data-num);
-    font-size: 14px;
-    color: var(--yellow);
-    border: 2px solid var(--yellow);
-    padding: 3px 10px;
-    font-family: 'Bangers', cursive;
-    letter-spacing: 2px;
-  }
-  .section-title .title-line {
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(to right, var(--yellow), transparent);
-    max-width: 200px;
-  }
+.cat-count{
+  font-family:'Bangers',cursive;font-size:13px;color:var(--y);
+  background:rgba(255,214,0,.1);border:1px solid rgba(255,214,0,.2);
+  padding:3px 12px;margin-right:16px;
+  flex-shrink:0;
+}
 
-  /* ABOUT */
-  #about .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
-  }
-  .info-card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    padding: 28px;
-    position: relative;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-  .info-card:hover {
-    transform: translate(-4px,-4px);
-    border-color: var(--yellow);
-    box-shadow: 4px 4px 0 var(--yellow);
-  }
-  .info-card h3 {
-    font-family: 'Bangers', cursive;
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: var(--yellow);
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .info-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 12px;
-    font-size: 15px;
-  }
-  .info-row .icon { font-size: 18px; margin-top: 1px; }
-  .info-row span { color: var(--muted); }
-  .info-row strong { color: var(--text); }
+.cat-chevron{
+  width:48px;height:48px;flex-shrink:0;margin-right:16px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,214,0,.08);
+  font-size:18px;color:var(--y);
+  transition:transform .35s;
+}
+.cat-row.open .cat-chevron{transform:rotate(180deg);}
 
-  /* SKILLS */
-  #ky-nang .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
-  }
-  .skill-card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    padding: 20px;
-    text-align: center;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-  .skill-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: var(--yellow);
-    transform: scaleX(0);
-    transition: transform 0.3s;
-  }
-  .skill-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--yellow);
-    box-shadow: 0 8px 0 var(--yellow);
-  }
-  .skill-card:hover::before { transform: scaleX(1); }
-  .skill-icon { font-size: 36px; margin-bottom: 10px; }
-  .skill-name {
-    font-family: 'Bangers', cursive;
-    font-size: 18px;
-    letter-spacing: 1px;
-    color: var(--text);
-  }
-  .skill-bar-wrap {
-    margin-top: 10px;
-    height: 6px;
-    background: var(--border);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  .skill-bar {
-    height: 100%;
-    background: var(--yellow);
-    border-radius: 3px;
-    transition: width 1s ease;
-    width: 0;
-  }
+/* PANEL */
+.cat-panel{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1);background:#0c0c00;}
+.cat-row.open .cat-panel{max-height:900px;}
 
-  /* EXPERIENCE */
-  #kinh-nghiem .timeline {
-    position: relative;
-    padding-left: 30px;
-  }
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--yellow), transparent);
-  }
-  .timeline-item {
-    position: relative;
-    margin-bottom: 48px;
-    padding-left: 30px;
-    opacity: 0;
-    transform: translateX(-20px);
-    transition: opacity 0.6s, transform 0.6s;
-  }
-  .timeline-item.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  .timeline-dot {
-    position: absolute;
-    left: -38px; top: 6px;
-    width: 16px; height: 16px;
-    background: var(--yellow);
-    border: 3px solid #000;
-    transform: rotate(45deg);
-  }
-  .timeline-period {
-    font-family: 'Bangers', cursive;
-    font-size: 14px;
-    letter-spacing: 2px;
-    color: var(--yellow);
-    margin-bottom: 6px;
-  }
-  .timeline-title {
-    font-family: 'Bangers', cursive;
-    font-size: 24px;
-    letter-spacing: 2px;
-    color: #fff;
-    margin-bottom: 4px;
-  }
-  .timeline-sub {
-    font-size: 14px;
-    color: var(--muted);
-    font-style: italic;
-    margin-bottom: 10px;
-  }
-  .timeline-desc {
-    font-size: 15px;
-    line-height: 1.7;
-    color: #aaa;
-  }
-  .tag {
-    display: inline-block;
-    font-family: 'Bangers', cursive;
-    font-size: 13px;
-    letter-spacing: 1px;
-    padding: 3px 12px;
-    background: rgba(255,214,0,0.1);
-    border: 1px solid rgba(255,214,0,0.3);
-    color: var(--yellow);
-    margin: 4px 4px 0 0;
-    border-radius: 2px;
-  }
+.proj-grid{padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;}
 
-  /* PROJECTS */
-  #du-an .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 24px;
-  }
-  .project-card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-  }
-  .project-card:hover {
-    transform: translate(-5px,-5px);
-    border-color: var(--yellow);
-    box-shadow: 5px 5px 0 var(--yellow);
-  }
-  .project-thumb {
-    height: 140px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 50px;
-    border-bottom: 2px solid var(--border);
-    background: linear-gradient(135deg, #1a1a1a, #222);
-  }
-  .project-body { padding: 20px; }
-  .project-body h3 {
-    font-family: 'Bangers', cursive;
-    font-size: 20px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-    color: #fff;
-  }
-  .project-body p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 12px;
-  }
+.pcard{
+  background:var(--c1);border:2px solid var(--br);
+  cursor:none;overflow:hidden;
+  transition:border-color .2s,transform .15s,box-shadow .2s;
+  display:block;text-align:left;
+  position:relative;
+}
+.pcard::after{
+  content:'TAP ▶';
+  position:absolute;inset:0;
+  background:rgba(255,214,0,.92);
+  color:#000;font-family:'Bangers',cursive;font-size:20px;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;
+}
+.pcard:hover{border-color:var(--y);transform:translate(-4px,-4px);box-shadow:4px 4px 0 var(--y);}
+.pcard:hover::after{opacity:1;}
 
-  /* CONTACT */
-  #lien-he {
-    text-align: center;
-  }
-  .contact-box {
-    background: var(--card);
-    border: 2px solid var(--border);
-    padding: 60px 40px;
-    position: relative;
-    overflow: hidden;
-  }
-  .contact-box::before {
-    content: '★';
-    position: absolute;
-    font-size: 300px;
-    color: rgba(255,214,0,0.03);
-    right: -60px;
-    bottom: -100px;
-    font-family: 'Bangers', cursive;
-  }
-  .contact-box h2 {
-    font-family: 'Bangers', cursive;
-    font-size: 52px;
-    letter-spacing: 4px;
-    margin-bottom: 16px;
-    text-shadow: 4px 4px 0 var(--yellow);
-  }
-  .contact-box p {
-    font-size: 16px;
-    color: var(--muted);
-    margin-bottom: 36px;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 36px;
-  }
-  .contact-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--card2);
-    border: 1px solid var(--border);
-    padding: 12px 20px;
-    font-size: 15px;
-    color: var(--text);
-    text-decoration: none;
-    transition: transform 0.15s, border-color 0.15s;
-  }
-  .contact-item:hover {
-    transform: translateY(-3px);
-    border-color: var(--yellow);
-    color: var(--yellow);
-  }
+.pcard-thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(135deg,#1a1a00,#161616);border-bottom:1px solid var(--br);}
+.pcard-body{padding:10px 12px;}
+.pcard-name{font-family:'Bangers',cursive;font-size:14px;letter-spacing:1px;color:#fff;margin-bottom:5px;}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:3px;}
 
-  /* FOOTER */
-  footer {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 30px;
-    border-top: 2px solid var(--border);
-    font-family: 'Bangers', cursive;
-    font-size: 16px;
-    letter-spacing: 2px;
-    color: var(--muted);
-  }
-  footer span { color: var(--yellow); }
+/* MODAL PROJECT */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;align-items:center;justify-content:center;padding:20px;}
+.modal-ov.show{display:flex;}
+.modal-box{background:var(--c1);border:2px solid var(--y);box-shadow:8px 8px 0 var(--y);max-width:550px;width:100%;position:relative;animation:popIn .3s cubic-bezier(.34,1.56,.64,1);}
+.modal-head{background:#1c1900;padding:20px 24px;border-bottom:2px solid var(--y);display:flex;align-items:center;gap:14px;}
+.modal-em{font-size:44px;}
+.modal-ttl{font-family:'Bangers',cursive;font-size:26px;letter-spacing:3px;color:#fff;}
+.modal-sub{font-size:13px;color:var(--y);font-family:'Bangers',cursive;letter-spacing:1px;margin-top:2px;}
+.modal-body{padding:22px;}
+.modal-body p{font-size:15px;line-height:1.9;color:#ccc;margin-bottom:16px;}
+.modal-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.modal-x{position:absolute;top:12px;right:14px;font-family:'Bangers',cursive;font-size:20px;color:var(--mt);background:none;border:none;cursor:none;transition:color .2s;}
+.modal-x:hover{color:var(--y);}
 
-  /* SCROLL INDICATOR */
-  .scroll-line {
-    position: fixed;
-    top: 0; left: 0;
-    height: 3px;
-    background: var(--yellow);
-    z-index: 200;
-    transition: width 0.1s;
-  }
+/* CV MODAL */
+.cv-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:400;align-items:center;justify-content:center;padding:20px;}
+.cv-ov.show{display:flex;}
+.cv-box{background:var(--c1);border:2px solid var(--y);box-shadow:8px 8px 0 var(--y);max-width:820px;width:100%;max-height:90vh;display:flex;flex-direction:column;animation:popIn .3s cubic-bezier(.34,1.56,.64,1);}
+.cv-head{background:#1c1900;padding:13px 20px;border-bottom:2px solid var(--y);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;flex-wrap:wrap;gap:8px;}
+.cv-head h3{font-family:'Bangers',cursive;font-size:20px;letter-spacing:2px;color:#fff;}
+.cv-tabs{display:flex;gap:6px;}
+.cv-tab{font-family:'Bangers',cursive;font-size:13px;letter-spacing:1px;padding:5px 14px;border:2px solid var(--br);background:transparent;color:var(--mt);cursor:none;transition:all .2s;}
+.cv-tab.active{background:var(--y);color:#000;border-color:var(--y);}
+.cv-tab:hover:not(.active){border-color:var(--y);color:var(--y);}
+.cv-x{font-family:'Bangers',cursive;font-size:20px;color:var(--mt);background:none;border:none;cursor:none;transition:color .2s;}
+.cv-x:hover{color:var(--y);}
+.cv-cont{flex:1;overflow:auto;padding:20px;display:none;}
+.cv-cont.active{display:block;}
+.cv-paper{background:#fff;color:#111;padding:30px;font-family:'Nunito',sans-serif;max-width:680px;margin:0 auto;}
+.cv-paper-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:3px solid #FFD600;flex-wrap:wrap;gap:10px;}
+.cv-paper h1{font-family:'Bangers',cursive;font-size:36px;letter-spacing:3px;color:#111;text-shadow:3px 3px 0 #FFD600;}
+.cv-sub{font-size:14px;color:#555;font-style:italic;margin-top:3px;}
+.cv-contact-r{text-align:right;font-size:13px;color:#555;line-height:1.9;}
+.cv-sec{margin-bottom:16px;}
+.cv-sec h2{font-family:'Bangers',cursive;font-size:17px;letter-spacing:2px;color:#111;background:#FFD600;display:inline-block;padding:2px 12px;margin-bottom:8px;}
+.cv-row{display:flex;gap:10px;margin-bottom:8px;font-size:13px;}
+.cv-date{width:84px;flex-shrink:0;color:#888;font-weight:700;}
+.cv-rb strong{display:block;color:#111;font-weight:800;font-size:14px;}
+.cv-rb span{color:#555;}
+.cv-stags{display:flex;flex-wrap:wrap;gap:5px;}
+.cv-stag{background:#111;color:#FFD600;font-family:'Bangers',cursive;font-size:12px;padding:2px 10px;letter-spacing:1px;}
 
-  /* COMIC ONOMATOPOEIA */
-  .comic-word {
-    position: absolute;
-    font-family: 'Bangers', cursive;
-    font-size: 48px;
-    letter-spacing: 3px;
-    opacity: 0.06;
-    transform: rotate(-10deg);
-    pointer-events: none;
-    z-index: 0;
-    color: var(--yellow);
-  }
+/* CONTACT */
+#lien-he{text-align:center;}
+.cbox{background:var(--c1);border:2px solid var(--br);padding:52px 36px;position:relative;overflow:hidden;}
+.cbox::before{content:'★';position:absolute;font-size:260px;color:rgba(255,214,0,.03);right:-50px;bottom:-90px;font-family:'Bangers',cursive;}
+.cbox h2{font-family:'Bangers',cursive;font-size:44px;letter-spacing:4px;margin-bottom:12px;text-shadow:4px 4px 0 var(--y);}
+.cbox p{font-size:15px;color:var(--mt);margin-bottom:28px;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.8;}
+.clinks{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;}
+.ci{display:flex;align-items:center;gap:8px;background:var(--c2);border:1px solid var(--br);padding:10px 15px;font-size:14px;color:var(--tx);text-decoration:none;transition:transform .15s,border-color .15s;}
+.ci:hover{transform:translateY(-3px);border-color:var(--y);color:var(--y);}
 
-  /* ANIMATIONS */
-  @keyframes popIn {
-    from { transform: scale(0.5); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-  @keyframes slideUp {
-    from { transform: translateY(30px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-  }
-  @keyframes floatIn {
-    from { transform: translateX(50px) rotate(3deg); opacity: 0; }
-    to { transform: translateX(0) rotate(3deg); opacity: 1; }
-  }
-  @keyframes scaleIn {
-    to { transform: scaleX(1); }
-  }
-  @keyframes spin {
-    to { transform: rotate(345deg); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(3deg); }
-    50% { transform: translateY(-12px) rotate(3deg); }
-  }
-  .avatar-frame { animation: float 4s ease-in-out infinite; }
+footer{position:relative;z-index:1;text-align:center;padding:22px;border-top:2px solid var(--br);font-family:'Bangers',cursive;font-size:14px;letter-spacing:2px;color:var(--mt);}
+footer span{color:var(--y);}
+.comic-word{position:absolute;font-family:'Bangers',cursive;font-size:42px;letter-spacing:3px;opacity:0.05;transform:rotate(-10deg);pointer-events:none;z-index:0;color:var(--y);}
 
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    #about .about-grid { grid-template-columns: 1fr; }
-    .hero-name { font-size: 50px; }
-  }
+@keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes slideUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes floatIn{from{transform:translateX(50px) rotate(3deg);opacity:0}to{transform:translateX(0) rotate(3deg);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes spinBadge{0%{transform:rotate(-15deg)}100%{transform:rotate(345deg)}}
+
+@media(max-width:1024px){
+  nav{padding:14px 30px;}
+  section{padding:90px 30px;}
+  #hero{gap:40px;}
+}
+@media(max-width:768px){
+  nav{padding:12px 18px;}
+  .nav-links li:not(:last-child){display:none;}
+  section{padding:80px 18px;}
+  #hero{flex-direction:column;align-items:center;text-align:center;padding-top:100px;}
+  .hero-desc{border-left:none;border-top:3px solid var(--y);padding-left:0;padding-top:12px;}
+  .hero-btns{justify-content:center;}
+  #gioi-thieu .grid2{grid-template-columns:1fr;}
+  .cat-num{display:none;}
+  .cat-icon-big{width:50px;font-size:28px;}
+  .cat-count{display:none;}
+  .proj-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));padding:14px;}
+  .avatar-wrap{width:min(240px,65vw);}
+}
+@media(max-width:480px){
+  nav{padding:10px 14px;}
+  section{padding:70px 14px;}
+  .sec-title{font-size:28px;margin-bottom:28px;}
+  .hero-name{font-size:48px;}
+  .avatar-wrap{width:min(200px,60vw);}
+  .ic{padding:14px;}
+  .proj-grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:10px;}
+  .pcard-thumb{height:75px;font-size:30px;}
+  .sgrid{grid-template-columns:repeat(2,1fr);}
+  .cat-label{font-size:14px;letter-spacing:1px;}
+  .cat-desc{display:none;}
+  .cv-paper{padding:16px;}
+  .cv-paper h1{font-size:26px;}
+}
 </style>
 </head>
 <body>
-
 <div class="cursor" id="cursor"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="scroll-line" id="scrollLine"></div>
 <div class="dots-overlay"></div>
-
-<!-- Code Background -->
 <div class="code-bg" id="codeBg"></div>
 
 <!-- NAV -->
@@ -667,290 +300,394 @@
     <li><a href="#kinh-nghiem">Kinh Nghiệm</a></li>
     <li><a href="#du-an">Dự Án</a></li>
     <li><a href="#lien-he">Liên Hệ</a></li>
+    <li><button class="nav-cv-btn" onclick="openCV()">📄 CV</button></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
   <div class="hero-text">
-    <div class="speech-bubble-greeting">👋 XIN CHÀO!</div>
+    <div class="greeting-tag">👋 XIN CHÀO BẠN!</div>
     <h1 class="hero-name">ĐẶNG<br><span>HOÀNG</span><br>SƠN</h1>
-    <p class="hero-role">— <span>Designer</span> &amp; Lập Trình Viên</p>
-    <p class="hero-desc">Sinh viên Đại Học Quy Nhơn, chuyên ngành Hệ Thống Thông Tin. Đam mê thiết kế sáng tạo — từ logo, banner đến giao diện website.</p>
+    <p class="hero-role">— <em>Designer</em> &amp; Lập Trình Viên</p>
+    <p class="hero-desc">Sinh viên Đại Học Quy Nhơn, chuyên ngành Hệ Thống Thông Tin. Đam mê thiết kế sáng tạo từ logo, banner đến giao diện website.</p>
     <div class="hero-btns">
       <a href="#du-an" class="btn btn-primary">XEM DỰ ÁN ▶</a>
       <a href="#lien-he" class="btn btn-outline">LIÊN HỆ NGAY</a>
     </div>
   </div>
   <div class="hero-avatar">
-    <div class="avatar-frame">
-      <div class="avatar-placeholder">
-        🎨
-        <span>DESIGNER</span>
+    <div class="avatar-wrap">
+      <div class="avatar-frame">
+        <img src="data:image/png;base64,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" alt="Đặng Hoàng Sơn">
       </div>
+      <div class="comic-badge">SÁNG<br>TẠO!</div>
     </div>
-    <div class="comic-badge">SÁNG<br>TẠO!</div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="gioi-thieu">
-  <div class="comic-word" style="top:10px; right:20px;">WOW!</div>
-  <h2 class="section-title" data-num="01">GIỚI THIỆU <div class="title-line"></div></h2>
-  <div class="about-grid">
-    <div class="info-card">
+  <div class="comic-word" style="top:10px;right:20px;">WOW!</div>
+  <h2 class="sec-title" data-num="01">GIỚI THIỆU <div class="title-line"></div></h2>
+  <div class="grid2">
+    <div class="ic">
       <h3>📋 Thông Tin Cá Nhân</h3>
-      <div class="info-row"><span class="icon">🎂</span><div><span>Ngày sinh: </span><strong>28/02/2003</strong></div></div>
-      <div class="info-row"><span class="icon">📍</span><div><span>Địa chỉ: </span><strong>Quy Nhơn, Bình Định</strong></div></div>
-      <div class="info-row"><span class="icon">📞</span><div><span>Điện thoại: </span><strong>0966 957 102</strong></div></div>
-      <div class="info-row"><span class="icon">✉️</span><div><span>Email: </span><strong>hoangson25590@gmail.com</strong></div></div>
+      <div class="ir"><span class="ico">🎂</span><div><span>Ngày sinh: </span><strong>28/02/2003</strong></div></div>
+      <div class="ir"><span class="ico">📍</span><div><span>Địa chỉ: </span><strong>Quy Nhơn, Bình Định</strong></div></div>
+      <div class="ir"><span class="ico">📞</span><div><span>Điện thoại: </span><strong>0966 957 102</strong></div></div>
+      <div class="ir"><span class="ico">✉️</span><div><span>Email: </span><strong>hoangson25590@gmail.com</strong></div></div>
     </div>
-    <div class="info-card">
+    <div class="ic">
       <h3>🎓 Học Vấn</h3>
-      <div class="info-row"><span class="icon">🏫</span><div><strong>Đại Học Quy Nhơn</strong><br><span>2021 – 2025</span></div></div>
-      <div class="info-row"><span class="icon">💻</span><div><span>Chuyên ngành: </span><strong>Công Nghệ Thông Tin</strong></div></div>
-      <div class="info-row"><span class="icon">📊</span><div><span>Hướng: </span><strong>Hệ Thống Thông Tin</strong></div></div>
-      <div class="info-row"><span class="icon">🌐</span><div><span>Tiếng Anh: </span><strong>B1</strong></div></div>
+      <div class="ir"><span class="ico">🏫</span><div><strong>Đại Học Quy Nhơn</strong><br><span>2021 – 2025</span></div></div>
+      <div class="ir"><span class="ico">💻</span><div><span>Ngành: </span><strong>Công Nghệ Thông Tin</strong></div></div>
+      <div class="ir"><span class="ico">📊</span><div><span>Hướng: </span><strong>Hệ Thống Thông Tin</strong></div></div>
+      <div class="ir"><span class="ico">🌐</span><div><span>Tiếng Anh: </span><strong>B1</strong></div></div>
     </div>
-    <div class="info-card" style="grid-column: 1 / -1;">
+    <div class="ic" style="grid-column:1/-1;">
       <h3>🌟 Về Tôi</h3>
-      <p style="font-size:16px; line-height:1.8; color:#bbb;">
-        Tôi là một Designer sáng tạo và sinh viên Đại Học Quy Nhơn. Thành thạo các công cụ thiết kế chuyên nghiệp và luôn hướng tới những ý tưởng độc đáo nhằm nâng cao giá trị thương hiệu và trải nghiệm thị giác. Tôi có kinh nghiệm thực tế tại tiệm in và tạo ra nhiều sản phẩm theo yêu cầu khách hàng.
-      </p>
+      <p style="font-size:15px;line-height:1.9;color:#bbb;">Tôi là một Designer sáng tạo và sinh viên Đại Học Quy Nhơn. Thành thạo các công cụ thiết kế chuyên nghiệp và luôn hướng tới những ý tưởng độc đáo nhằm nâng cao giá trị thương hiệu và trải nghiệm thị giác. Tôi có kinh nghiệm thực tế tại tiệm in và tạo ra nhiều sản phẩm theo yêu cầu khách hàng.</p>
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
 <section id="ky-nang">
-  <div class="comic-word" style="top: 0; left: -20px;">POW!</div>
-  <h2 class="section-title" data-num="02">KỸ NĂNG <div class="title-line"></div></h2>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-icon">🌐</div>
-      <div class="skill-name">Thiết Kế Web</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🎨</div>
-      <div class="skill-name">Adobe Illustrator</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🖌️</div>
-      <div class="skill-name">CorelDRAW</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-w="80"></div></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">✏️</div>
-      <div class="skill-name">Canva</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🎬</div>
-      <div class="skill-name">CapCut</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-w="75"></div></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">📊</div>
-      <div class="skill-name">Power BI</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-w="65"></div></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">📋</div>
-      <div class="skill-name">Microsoft Office</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-w="85"></div></div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🤝</div>
-      <div class="skill-name">Làm Việc Nhóm</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div>
-    </div>
+  <div class="comic-word" style="top:0;left:-20px;">POW!</div>
+  <h2 class="sec-title" data-num="02">KỸ NĂNG <div class="title-line"></div></h2>
+  <div class="sgrid">
+    <div class="sk"><div class="sk-icon">🌐</div><div class="sk-name">Thiết Kế Web</div><div class="sk-bar-w"><div class="sk-bar" data-w="80"></div></div></div>
+    <div class="sk"><div class="sk-icon">🎨</div><div class="sk-name">Adobe Illustrator</div><div class="sk-bar-w"><div class="sk-bar" data-w="60"></div></div></div>
+    <div class="sk"><div class="sk-icon">🖌️</div><div class="sk-name">CorelDRAW</div><div class="sk-bar-w"><div class="sk-bar" data-w="80"></div></div></div>
+    <div class="sk"><div class="sk-icon">✏️</div><div class="sk-name">Canva</div><div class="sk-bar-w"><div class="sk-bar" data-w="90"></div></div></div>
+    <div class="sk"><div class="sk-icon">🎬</div><div class="sk-name">CapCut</div><div class="sk-bar-w"><div class="sk-bar" data-w="50"></div></div></div>
+    <div class="sk"><div class="sk-icon">📊</div><div class="sk-name">Power BI</div><div class="sk-bar-w"><div class="sk-bar" data-w="65"></div></div></div>
+    <div class="sk"><div class="sk-icon">📋</div><div class="sk-name">Microsoft Office</div><div class="sk-bar-w"><div class="sk-bar" data-w="60"></div></div></div>
+    <div class="sk"><div class="sk-icon">🤝</div><div class="sk-name">Làm Việc Nhóm</div><div class="sk-bar-w"><div class="sk-bar" data-w="90"></div></div></div>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
 <section id="kinh-nghiem">
-  <h2 class="section-title" data-num="03">KINH NGHIỆM <div class="title-line"></div></h2>
+  <h2 class="sec-title" data-num="03">KINH NGHIỆM <div class="title-line"></div></h2>
   <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-period">2021 – 2025</div>
-      <div class="timeline-title">Đại Học Quy Nhơn</div>
-      <div class="timeline-sub">Sinh viên CNTT – Hệ Thống Thông Tin</div>
-      <p class="timeline-desc">Thiết kế giao diện của nhiều website trong các dự án học tập. Học và áp dụng các công cụ thiết kế và phân tích dữ liệu trong môi trường học thuật.</p>
-      <div style="margin-top:10px;">
-        <span class="tag">HTML/CSS</span>
-        <span class="tag">UI Design</span>
-        <span class="tag">Power BI</span>
-      </div>
+    <div class="titem">
+      <div class="tdot"></div>
+      <div class="tperiod">2021 – 2025</div>
+      <div class="ttitle">Đại Học Quy Nhơn</div>
+      <div class="tsub">Sinh viên CNTT – Hệ Thống Thông Tin</div>
+      <p class="tdesc">Thiết kế giao diện nhiều website trong dự án học tập. Áp dụng công cụ thiết kế và phân tích dữ liệu trong môi trường học thuật.</p>
+      <div style="margin-top:8px;"><span class="tag">HTML/CSS</span><span class="tag">UI Design</span><span class="tag">Power BI</span></div>
     </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-period">Kinh nghiệm thực tế</div>
-      <div class="timeline-title">Tiệm In Ấn</div>
-      <div class="timeline-sub">Designer – Sản xuất ấn phẩm theo yêu cầu</div>
-      <p class="timeline-desc">Đã có kinh nghiệm làm việc tại tiệm in, tạo ra nhiều sản phẩm đa dạng theo yêu cầu của khách hàng bao gồm: Website, Logo, Banner, Poster, Card visit và nhiều ấn phẩm khác.</p>
-      <div style="margin-top:10px;">
-        <span class="tag">Logo Design</span>
-        <span class="tag">Banner</span>
-        <span class="tag">Poster</span>
-        <span class="tag">Card Visit</span>
-      </div>
+    <div class="titem">
+      <div class="tdot"></div>
+      <div class="tperiod">Kinh nghiệm thực tế</div>
+      <div class="ttitle">Tiệm In Ấn</div>
+      <div class="tsub">Designer – Sản xuất ấn phẩm theo yêu cầu</div>
+      <p class="tdesc">Tạo ra nhiều sản phẩm đa dạng theo yêu cầu khách hàng: Logo, Banner, Poster, Card visit và nhiều ấn phẩm in ấn khác.</p>
+      <div style="margin-top:8px;"><span class="tag">Logo</span><span class="tag">Banner</span><span class="tag">Poster</span><span class="tag">Card Visit</span></div>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section id="du-an">
-  <div class="comic-word" style="top: 0; right: 0;">BOOM!</div>
-  <h2 class="section-title" data-num="04">DỰ ÁN <div class="title-line"></div></h2>
-  <div class="projects-grid">
-    <div class="project-card">
-      <div class="project-thumb">🌐</div>
-      <div class="project-body">
-        <h3>Thiết Kế Website</h3>
-        <p>Thiết kế giao diện website responsive cho nhiều dự án học tập và thực tế.</p>
-        <span class="tag">HTML/CSS</span>
-        <span class="tag">UI/UX</span>
+  <div class="comic-word" style="top:0;right:0;">BOOM!</div>
+  <h2 class="sec-title" data-num="04">DỰ ÁN <div class="title-line"></div></h2>
+  <div class="proj-categories">
+
+    <!-- 1 WEB -->
+    <div class="cat-row" id="cat0">
+      <button class="cat-header" onclick="toggleCat(0)">
+        <div class="cat-num">01</div>
+        <div class="cat-icon-big">🌐</div>
+        <div class="cat-info">
+          <div class="cat-label">THIẾT KẾ WEBSITE</div>
+          <div class="cat-desc">Giao diện responsive • UI/UX • Front-end</div>
+        </div>
+        <span class="cat-count">3 DỰ ÁN</span>
+        <div class="cat-chevron">▼</div>
+      </button>
+      <div class="cat-panel">
+        <div class="proj-grid">
+          <button class="pcard" onclick="openP({e:'🌐',n:'Portfolio Cá Nhân',c:'Thiết Kế Website',d:'Website portfolio giới thiệu bản thân với dark theme, font truyện tranh và hiệu ứng animation độc đáo.',t:['HTML/CSS','AI','CorelDRAW']})">
+            <div class="pcard-thumb">🌐</div><div class="pcard-body"><div class="pcard-name">Portfolio Cá Nhân</div><div class="pcard-tags"><span class="tag">HTML/CSS</span><span class="tag">AI</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'🛒',n:'Web Bán Hàng',c:'Thiết Kế Website',d:'Giao diện website thương mại điện tử — layout sạch sẽ, dễ dùng và tương thích mọi thiết bị.',t:['HTML/CSS','Canva','AI']})">
+            <div class="pcard-thumb">🛒</div><div class="pcard-body"><div class="pcard-name">Web Bán Hàng</div><div class="pcard-tags"><span class="tag">Canva</span><span class="tag">AI</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'🏫',n:'Web Trường Học',c:'Thiết Kế Website',d:'Giao diện web trường học: trang chủ, thông tin tuyển sinh và các trang nội dung liên quan.',t:['HTML/CSS','CorelDRAW','Canva']})">
+            <div class="pcard-thumb">🏫</div><div class="pcard-body"><div class="pcard-name">Web Trường Học</div><div class="pcard-tags"><span class="tag">HTML/CSS</span><span class="tag">Corel</span></div></div>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="project-card">
-      <div class="project-thumb">🏷️</div>
-      <div class="project-body">
-        <h3>Logo &amp; Thương Hiệu</h3>
-        <p>Thiết kế logo và bộ nhận diện thương hiệu cho khách hàng theo yêu cầu.</p>
-        <span class="tag">Illustrator</span>
-        <span class="tag">CorelDRAW</span>
+
+    <!-- 2 LOGO -->
+    <div class="cat-row" id="cat1">
+      <button class="cat-header" onclick="toggleCat(1)">
+        <div class="cat-num">02</div>
+        <div class="cat-icon-big">🏷️</div>
+        <div class="cat-info">
+          <div class="cat-label">LOGO &amp; THƯƠNG HIỆU</div>
+          <div class="cat-desc">Nhận diện thương hiệu • Bộ branding</div>
+        </div>
+        <span class="cat-count">3 DỰ ÁN</span>
+        <div class="cat-chevron">▼</div>
+      </button>
+      <div class="cat-panel">
+        <div class="proj-grid">
+          <button class="pcard" onclick="openP({e:'☕',n:'Logo Quán Cà Phê',c:'Logo & Thương Hiệu',d:'Logo vintage cho quán cà phê, bao gồm bản màu và bản đen trắng để in ấn.',t:['AI','CorelDRAW']})">
+            <div class="pcard-thumb">☕</div><div class="pcard-body"><div class="pcard-name">Logo Quán Cà Phê</div><div class="pcard-tags"><span class="tag">AI</span><span class="tag">Corel</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'💄',n:'Logo Mỹ Phẩm',c:'Logo & Thương Hiệu',d:'Logo minimalist sang trọng cho thương hiệu mỹ phẩm, tông màu hồng đất và vàng gold.',t:['AI','Canva']})">
+            <div class="pcard-thumb">💄</div><div class="pcard-body"><div class="pcard-name">Logo Mỹ Phẩm</div><div class="pcard-tags"><span class="tag">AI</span><span class="tag">Canva</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'🏪',n:'Logo Cửa Hàng',c:'Logo & Thương Hiệu',d:'Bộ nhận diện hoàn chỉnh: logo, bảng màu, font chữ đặc trưng cho cửa hàng.',t:['CorelDRAW','AI']})">
+            <div class="pcard-thumb">🏪</div><div class="pcard-body"><div class="pcard-name">Logo Cửa Hàng</div><div class="pcard-tags"><span class="tag">Corel</span><span class="tag">AI</span></div></div>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="project-card">
-      <div class="project-thumb">🖼️</div>
-      <div class="project-body">
-        <h3>Banner &amp; Poster</h3>
-        <p>Sản xuất banner quảng cáo và poster sự kiện chất lượng cao cho các đơn vị.</p>
-        <span class="tag">Canva</span>
-        <span class="tag">Photoshop</span>
+
+    <!-- 3 BANNER -->
+    <div class="cat-row" id="cat2">
+      <button class="cat-header" onclick="toggleCat(2)">
+        <div class="cat-num">03</div>
+        <div class="cat-icon-big">🖼️</div>
+        <div class="cat-info">
+          <div class="cat-label">BANNER &amp; POSTER</div>
+          <div class="cat-desc">Ấn phẩm quảng cáo • Truyền thông</div>
+        </div>
+        <span class="cat-count">3 DỰ ÁN</span>
+        <div class="cat-chevron">▼</div>
+      </button>
+      <div class="cat-panel">
+        <div class="proj-grid">
+          <button class="pcard" onclick="openP({e:'🎉',n:'Poster Sự Kiện',c:'Banner & Poster',d:'Poster cho sự kiện âm nhạc và hội thảo, layout bắt mắt, thông tin rõ ràng.',t:['Canva','AI']})">
+            <div class="pcard-thumb">🎉</div><div class="pcard-body"><div class="pcard-name">Poster Sự Kiện</div><div class="pcard-tags"><span class="tag">Canva</span><span class="tag">AI</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'📢',n:'Banner Quảng Cáo',c:'Banner & Poster',d:'Banner cho mạng xã hội và in ngoài trời, kích thước đa dạng theo yêu cầu.',t:['CorelDRAW','Canva']})">
+            <div class="pcard-thumb">📢</div><div class="pcard-body"><div class="pcard-name">Banner Quảng Cáo</div><div class="pcard-tags"><span class="tag">Corel</span><span class="tag">Canva</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'🎓',n:'Banner Tốt Nghiệp',c:'Banner & Poster',d:'Banner và backdrop chụp hình tốt nghiệp sinh viên, in khổ lớn chất lượng cao.',t:['CorelDRAW','AI']})">
+            <div class="pcard-thumb">🎓</div><div class="pcard-body"><div class="pcard-name">Banner Tốt Nghiệp</div><div class="pcard-tags"><span class="tag">Corel</span><span class="tag">AI</span></div></div>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="project-card">
-      <div class="project-thumb">📇</div>
-      <div class="project-body">
-        <h3>Card Visit</h3>
-        <p>Thiết kế danh thiếp chuyên nghiệp và sáng tạo cho cá nhân và doanh nghiệp.</p>
-        <span class="tag">Print Design</span>
-        <span class="tag">Corel</span>
+
+    <!-- 4 CARD -->
+    <div class="cat-row" id="cat3">
+      <button class="cat-header" onclick="toggleCat(3)">
+        <div class="cat-num">04</div>
+        <div class="cat-icon-big">📇</div>
+        <div class="cat-info">
+          <div class="cat-label">CARD VISIT</div>
+          <div class="cat-desc">Danh thiếp chuyên nghiệp • Cá nhân hóa</div>
+        </div>
+        <span class="cat-count">2 DỰ ÁN</span>
+        <div class="cat-chevron">▼</div>
+      </button>
+      <div class="cat-panel">
+        <div class="proj-grid">
+          <button class="pcard" onclick="openP({e:'👔',n:'Card Doanh Nhân',c:'Card Visit',d:'Danh thiếp corporate 2 mặt, in UV cao cấp, tone dark sang trọng.',t:['CorelDRAW','AI']})">
+            <div class="pcard-thumb">👔</div><div class="pcard-body"><div class="pcard-name">Card Doanh Nhân</div><div class="pcard-tags"><span class="tag">Corel</span><span class="tag">AI</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'🎨',n:'Card Freelancer',c:'Card Visit',d:'Danh thiếp sáng tạo cho freelancer, layout độc đáo màu sắc nổi bật.',t:['Canva','AI']})">
+            <div class="pcard-thumb">🎨</div><div class="pcard-body"><div class="pcard-name">Card Freelancer</div><div class="pcard-tags"><span class="tag">Canva</span><span class="tag">AI</span></div></div>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="project-card">
-      <div class="project-thumb">📊</div>
-      <div class="project-body">
-        <h3>Dashboard Power BI</h3>
-        <p>Xây dựng dashboard phân tích dữ liệu trực quan cho các báo cáo.</p>
-        <span class="tag">Power BI</span>
-        <span class="tag">Excel</span>
+
+    <!-- 5 DATA -->
+    <div class="cat-row" id="cat4">
+      <button class="cat-header" onclick="toggleCat(4)">
+        <div class="cat-num">05</div>
+        <div class="cat-icon-big">📊</div>
+        <div class="cat-info">
+          <div class="cat-label">PHÂN TÍCH DỮ LIỆU</div>
+          <div class="cat-desc">Dashboard • Báo cáo trực quan</div>
+        </div>
+        <span class="cat-count">2 DỰ ÁN</span>
+        <div class="cat-chevron">▼</div>
+      </button>
+      <div class="cat-panel">
+        <div class="proj-grid">
+          <button class="pcard" onclick="openP({e:'📈',n:'Dashboard Bán Hàng',c:'Phân Tích Dữ Liệu',d:'Dashboard Power BI theo dõi doanh số, tồn kho và xu hướng bán hàng.',t:['Power BI','Excel']})">
+            <div class="pcard-thumb">📈</div><div class="pcard-body"><div class="pcard-name">Dashboard Bán Hàng</div><div class="pcard-tags"><span class="tag">Power BI</span><span class="tag">Excel</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'🗂️',n:'Báo Cáo Học Tập',c:'Phân Tích Dữ Liệu',d:'Phân tích điểm số và hiệu suất học tập bằng Excel và Power BI.',t:['Excel','Power BI']})">
+            <div class="pcard-thumb">🗂️</div><div class="pcard-body"><div class="pcard-name">Báo Cáo Học Tập</div><div class="pcard-tags"><span class="tag">Excel</span><span class="tag">Power BI</span></div></div>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="project-card">
-      <div class="project-thumb">🎬</div>
-      <div class="project-body">
-        <h3>Biên Tập Video</h3>
-        <p>Chỉnh sửa và biên tập video cho các nội dung mạng xã hội.</p>
-        <span class="tag">CapCut</span>
-        <span class="tag">Video Editing</span>
+
+    <!-- 6 VIDEO -->
+    <div class="cat-row" id="cat5">
+      <button class="cat-header" onclick="toggleCat(5)">
+        <div class="cat-num">06</div>
+        <div class="cat-icon-big">🎬</div>
+        <div class="cat-info">
+          <div class="cat-label">BIÊN TẬP VIDEO</div>
+          <div class="cat-desc">Content mạng xã hội • Reels • TikTok</div>
+        </div>
+        <span class="cat-count">2 DỰ ÁN</span>
+        <div class="cat-chevron">▼</div>
+      </button>
+      <div class="cat-panel">
+        <div class="proj-grid">
+          <button class="pcard" onclick="openP({e:'📱',n:'Reels / TikTok',c:'Biên Tập Video',d:'Video ngắn TikTok và Instagram Reels, hiệu ứng chuyển cảnh trendy và nhạc nền thu hút.',t:['CapCut']})">
+            <div class="pcard-thumb">📱</div><div class="pcard-body"><div class="pcard-name">Reels / TikTok</div><div class="pcard-tags"><span class="tag">CapCut</span></div></div>
+          </button>
+          <button class="pcard" onclick="openP({e:'🎥',n:'Video Sự Kiện',c:'Biên Tập Video',d:'Dựng video recap sự kiện với hiệu ứng text động và chuyển cảnh chuyên nghiệp.',t:['CapCut']})">
+            <div class="pcard-thumb">🎥</div><div class="pcard-body"><div class="pcard-name">Video Sự Kiện</div><div class="pcard-tags"><span class="tag">CapCut</span></div></div>
+          </button>
+        </div>
       </div>
     </div>
+
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="lien-he">
-  <div class="contact-box">
+  <div class="cbox">
     <h2>HÃY KẾT NỐI!</h2>
-    <p>Bạn có dự án cần một Designer sáng tạo? Tôi luôn sẵn sàng lắng nghe và cộng tác!</p>
-    <div class="contact-links">
-      <a href="mailto:hoangson25590@gmail.com" class="contact-item">
-        ✉️ hoangson25590@gmail.com
-      </a>
-      <a href="tel:0966957102" class="contact-item">
-        📞 0966 957 102
-      </a>
-      <div class="contact-item">
-        📍 Quy Nhơn, Bình Định
-      </div>
+    <p>Bạn có dự án cần một Designer sáng tạo? Tôi luôn sẵn sàng lắng nghe và cộng tác cùng bạn!</p>
+    <div class="clinks">
+      <a href="mailto:hoangson25590@gmail.com" class="ci">✉️ hoangson25590@gmail.com</a>
+      <a href="tel:0966957102" class="ci">📞 0966 957 102</a>
+      <div class="ci">📍 Quy Nhơn, Bình Định</div>
     </div>
-    <a href="mailto:hoangson25590@gmail.com" class="btn btn-primary" style="font-size:22px; padding:16px 40px;">
-      GỬI EMAIL NGAY! 🚀
-    </a>
+    <a href="mailto:hoangson25590@gmail.com" class="btn btn-primary" style="font-size:20px;padding:13px 34px;">GỬI EMAIL NGAY! 🚀</a>
   </div>
 </section>
 
-<footer>
-  <p>Được tạo bởi <span>ĐẶNG HOÀNG SƠN</span> · Designer &amp; Developer · Quy Nhơn © 2025</p>
-</footer>
+<footer><p>Được tạo bởi <span>ĐẶNG HOÀNG SƠN</span> · Designer &amp; Developer · Quy Nhơn © 2025</p></footer>
+
+<!-- PROJECT MODAL -->
+<div class="modal-ov" id="pModal" onclick="closePifBg(event)">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeP()">✕</button>
+    <div class="modal-head">
+      <div class="modal-em" id="mE">🌐</div>
+      <div><div class="modal-ttl" id="mN">Tên Dự Án</div><div class="modal-sub" id="mC">Danh mục</div></div>
+    </div>
+    <div class="modal-body">
+      <p id="mD">Mô tả...</p>
+      <div class="modal-tools" id="mT"></div>
+      <button class="btn btn-outline" onclick="closeP()" style="font-size:15px;">← ĐÓNG LẠI</button>
+    </div>
+  </div>
+</div>
+
+<!-- CV MODAL -->
+<div class="cv-ov" id="cvModal" onclick="closeCVifBg(event)">
+  <div class="cv-box">
+    <div class="cv-head">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <h3>📄 XEM CV</h3>
+        <div class="cv-tabs">
+          <button class="cv-tab active" onclick="switchCV('en',this)">🇬🇧 Tiếng Anh</button>
+          <button class="cv-tab" onclick="switchCV('vi',this)">🇻🇳 Tiếng Việt</button>
+        </div>
+      </div>
+      <button class="cv-x" onclick="closeCV()">✕</button>
+    </div>
+    <div class="cv-cont active" id="cv-en">
+      <div class="cv-paper">
+        <div class="cv-paper-head">
+          <div><h1>ĐẶNG HOÀNG SƠN</h1><div class="cv-sub">Graphic Designer · Web UI Designer · IT Student</div></div>
+          <div class="cv-contact-r">📞 0966 957 102<br>✉️ hoangson25590@gmail.com<br>📍 Quy Nhon, Binh Dinh<br>🎂 28/02/2003</div>
+        </div>
+        <div class="cv-sec"><h2>ABOUT ME</h2><p style="font-size:13px;line-height:1.9;color:#444;">A creative graphic designer and IT student at Quy Nhon University. Proficient in industry-standard design tools with a passion for unique visual identities and UI/UX experiences that elevate brand value.</p></div>
+        <div class="cv-sec"><h2>EDUCATION</h2><div class="cv-row"><div class="cv-date">2021–2025</div><div class="cv-rb"><strong>Quy Nhon University</strong><span>Bachelor of IT · Information Systems</span></div></div></div>
+        <div class="cv-sec"><h2>EXPERIENCE</h2>
+          <div class="cv-row" style="margin-bottom:10px;"><div class="cv-date">Part-time</div><div class="cv-rb"><strong>Print Shop – Graphic Designer</strong><span>Produced logos, banners, posters, business cards, and print materials per client requirements.</span></div></div>
+          <div class="cv-row"><div class="cv-date">2021–2025</div><div class="cv-rb"><strong>Academic Projects – UI Designer</strong><span>Designed UI/UX for web projects and built Power BI dashboards.</span></div></div>
+        </div>
+        <div class="cv-sec"><h2>SKILLS</h2><div class="cv-stags"><span class="cv-stag">Adobe Illustrator</span><span class="cv-stag">CorelDRAW</span><span class="cv-stag">Canva</span><span class="cv-stag">Web Design</span><span class="cv-stag">CapCut</span><span class="cv-stag">Power BI</span><span class="cv-stag">MS Office</span><span class="cv-stag">Teamwork</span></div></div>
+        <div class="cv-sec"><h2>LANGUAGE</h2><p style="font-size:13px;color:#444;">English – B1 Level (CEFR)</p></div>
+      </div>
+    </div>
+    <div class="cv-cont" id="cv-vi">
+      <div class="cv-paper">
+        <div class="cv-paper-head">
+          <div><h1>ĐẶNG HOÀNG SƠN</h1><div class="cv-sub">Nhà Thiết Kế Đồ Họa · Lập Trình Viên Front-end</div></div>
+          <div class="cv-contact-r">📞 0966 957 102<br>✉️ hoangson25590@gmail.com<br>📍 Quy Nhơn, Bình Định<br>🎂 28/02/2003</div>
+        </div>
+        <div class="cv-sec"><h2>GIỚI THIỆU</h2><p style="font-size:13px;line-height:1.9;color:#444;">Sinh viên Đại Học Quy Nhơn, là một Designer sáng tạo thành thạo công cụ thiết kế, luôn hướng tới ý tưởng độc đáo nhằm nâng cao giá trị thương hiệu và trải nghiệm thị giác.</p></div>
+        <div class="cv-sec"><h2>HỌC VẤN</h2><div class="cv-row"><div class="cv-date">2021–2025</div><div class="cv-rb"><strong>Đại Học Quy Nhơn</strong><span>Công Nghệ Thông Tin · Hệ Thống Thông Tin</span></div></div></div>
+        <div class="cv-sec"><h2>KINH NGHIỆM</h2>
+          <div class="cv-row" style="margin-bottom:10px;"><div class="cv-date">Thực tế</div><div class="cv-rb"><strong>Tiệm In Ấn – Graphic Designer</strong><span>Thiết kế Logo, Banner, Poster, Card Visit theo yêu cầu khách hàng.</span></div></div>
+          <div class="cv-row"><div class="cv-date">2021–2025</div><div class="cv-rb"><strong>Dự án học tập – UI Designer</strong><span>Thiết kế giao diện website và dashboard Power BI.</span></div></div>
+        </div>
+        <div class="cv-sec"><h2>KỸ NĂNG</h2><div class="cv-stags"><span class="cv-stag">Adobe Illustrator</span><span class="cv-stag">CorelDRAW</span><span class="cv-stag">Canva</span><span class="cv-stag">Thiết Kế Web</span><span class="cv-stag">CapCut</span><span class="cv-stag">Power BI</span><span class="cv-stag">MS Office</span><span class="cv-stag">Làm Việc Nhóm</span></div></div>
+        <div class="cv-sec"><h2>NGÔN NGỮ</h2><p style="font-size:13px;color:#444;">Tiếng Anh – Trình độ B1</p></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 // CURSOR
-const cursor = document.getElementById('cursor');
-const dot = document.getElementById('cursorDot');
-let mx = 0, my = 0, cx = 0, cy = 0;
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  dot.style.left = mx + 'px';
-  dot.style.top = my + 'px';
-});
-function animCursor() {
-  cx += (mx - cx) * 0.15;
-  cy += (my - cy) * 0.15;
-  cursor.style.left = cx + 'px';
-  cursor.style.top = cy + 'px';
-  requestAnimationFrame(animCursor);
+const cur=document.getElementById('cursor'),dot=document.getElementById('cursorDot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function a(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(a);})();
+window.addEventListener('scroll',()=>{const p=scrollY/(document.body.scrollHeight-innerHeight)*100;document.getElementById('scrollLine').style.width=p+'%';});
+const s=[`.thiết-kế{color:#FFD600;}`,'function logo(b){return design(b);}','// Đặng Hoàng Sơn','const t=["AI","Canva","Corel"];','<div class="hero">designer</div>','for(let i of ideas){build(i);}','export default Portfolio','import{design}from"@dhs"','// 2025 - Quy Nhơn'];
+let bg='';for(let i=0;i<80;i++)bg+=s[i%s.length]+'\n';document.getElementById('codeBg').textContent=bg;
+
+// ACCORDION
+const cats=document.querySelectorAll('.cat-row');
+function toggleCat(i){
+  const isOpen=cats[i].classList.contains('open');
+  cats.forEach(c=>c.classList.remove('open'));
+  if(!isOpen)cats[i].classList.add('open');
 }
-animCursor();
 
-// SCROLL LINE
-window.addEventListener('scroll', () => {
-  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
-  document.getElementById('scrollLine').style.width = pct + '%';
-});
-
-// CODE BACKGROUND
-const codeSnippets = [
-  `.thiết-kế { color: #FFD600; font-family: "Comic Neue"; }`,
-  `function createLogo(brand) { return design.make(brand); }`,
-  `// Đặng Hoàng Sơn - Designer`,
-  `const skills = ["Illustrator","Canva","CorelDRAW","Web"];`,
-  `<div class="banner">Thiết kế đẹp nhất 🎨</div>`,
-  `for(let idea of creativity) { build(idea); }`,
-  `export default function Portfolio() { return <Design />; }`,
-  `.hero { background: var(--yellow); font: "Bangers"; }`,
-  `import { design, create } from "@hoangson/toolkit"`,
-  `// Version 2025 - Quy Nhơn, Bình Định`,
-];
-let bgText = '';
-for(let i = 0; i < 80; i++) {
-  bgText += codeSnippets[i % codeSnippets.length] + '\n';
+// PROJECT MODAL
+function openP(d){
+  document.getElementById('mE').textContent=d.e;
+  document.getElementById('mN').textContent=d.n;
+  document.getElementById('mC').textContent=d.c;
+  document.getElementById('mD').textContent=d.d;
+  const el=document.getElementById('mT');el.innerHTML='';
+  d.t.forEach(t=>{const x=document.createElement('span');x.className='tag';x.textContent=t;el.appendChild(x);});
+  document.getElementById('pModal').classList.add('show');
+  document.body.style.overflow='hidden';
 }
-document.getElementById('codeBg').textContent = bgText;
+function closeP(){document.getElementById('pModal').classList.remove('show');document.body.style.overflow='';}
+function closePifBg(e){if(e.target===document.getElementById('pModal'))closeP();}
 
-// SCROLL ANIMATIONS - Skill bars
-const skillBars = document.querySelectorAll('.skill-bar');
-const timelineItems = document.querySelectorAll('.timeline-item');
+// CV MODAL
+function openCV(){document.getElementById('cvModal').classList.add('show');document.body.style.overflow='hidden';}
+function closeCV(){document.getElementById('cvModal').classList.remove('show');document.body.style.overflow='';}
+function closeCVifBg(e){if(e.target===document.getElementById('cvModal'))closeCV();}
+function switchCV(l,b){
+  document.querySelectorAll('.cv-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.cv-cont').forEach(c=>c.classList.remove('active'));
+  b.classList.add('active');document.getElementById('cv-'+l).classList.add('active');
+}
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) {
-      const bar = e.target.querySelector('.skill-bar');
-      if(bar) bar.style.width = bar.dataset.w + '%';
-      if(e.target.classList.contains('timeline-item')) {
-        e.target.classList.add('visible');
-      }
+// OBSERVERS
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const b=e.target.querySelector('.sk-bar');
+      if(b)b.style.width=b.dataset.w+'%';
+      if(e.target.classList.contains('titem'))e.target.classList.add('visible');
     }
   });
-}, { threshold: 0.3 });
-
-document.querySelectorAll('.skill-card').forEach(c => observer.observe(c));
-timelineItems.forEach(i => observer.observe(i));
+},{threshold:.3});
+document.querySelectorAll('.sk').forEach(c=>obs.observe(c));
+document.querySelectorAll('.titem').forEach(i=>obs.observe(i));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();closeCV();}});
 </script>
 </body>
 </html>
